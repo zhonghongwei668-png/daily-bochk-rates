@@ -3,9 +3,8 @@ name: Daily BOCHK USD rates shot
 on:
   push:
     branches: [main]
-  schedule:
-    # 香港时间 08:30 起每小时一次（UTC 00:30 ~ 15:30），失败自动重试
-    - cron: "30 0-15 * * *"
+  # 定时触发由 Cloudflare Worker「daily-rates-scheduler」精确派发（香港 08:30），
+  # 此处不再使用 GitHub schedule（会漂移数小时）。Worker 通过 workflow_dispatch 触发。
   workflow_dispatch:
     inputs:
       force:
